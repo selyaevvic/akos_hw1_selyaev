@@ -1,0 +1,71 @@
+{
+  "info": {
+    "name": "ВышBuild · КПО ДЗ-3",
+    "description": "Сначала отправьте сдачу. Укажите файл docs/vyshbuild/examples/Hello.cs в multipart-поле file. Полученный submissionId используется для следующих запросов.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "student", "value": "Селяев Виктор" },
+    { "key": "assignmentId", "value": "hw-3" },
+    { "key": "submissionId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Проверить Gateway",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "Отправить сдачу",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/submissions",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "student", "type": "text", "value": "{{student}}" },
+            { "key": "assignmentId", "type": "text", "value": "{{assignmentId}}" },
+            { "key": "file", "type": "file", "src": "docs/vyshbuild/examples/Hello.cs" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const result = pm.response.json();",
+              "const id = result.submission?.id || result.submissionId;",
+              "if (id) pm.collectionVariables.set('submissionId', id);",
+              "pm.test('Сдача создана и проверена', () => {",
+              "    pm.response.to.have.status(201);",
+              "    pm.expect(result.report?.checks).to.be.an('array').that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Получить метаданные сдачи",
+      "request": { "method": "GET", "url": "{{baseUrl}}/submissions/{{submissionId}}" }
+    },
+    {
+      "name": "Скачать артефакт",
+      "request": { "method": "GET", "url": "{{baseUrl}}/submissions/{{submissionId}}/artifact" }
+    },
+    {
+      "name": "Получить отчёт по сдаче",
+      "request": { "method": "GET", "url": "{{baseUrl}}/submissions/{{submissionId}}/report" }
+    },
+    {
+      "name": "Повторить анализ сохранённой сдачи",
+      "request": { "method": "POST", "url": "{{baseUrl}}/submissions/{{submissionId}}/analysis" }
+    },
+    {
+      "name": "Посмотреть сводку по заданию",
+      "request": { "method": "GET", "url": "{{baseUrl}}/assignments/{{assignmentId}}/reports" }
+    }
+  ]
+}
