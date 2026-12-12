@@ -1,0 +1,40 @@
+name: vyshbuild
+
+services:
+  store:
+    build:
+      context: .
+      dockerfile: src/VyshBuild.Store/Dockerfile
+    environment:
+      DataDirectory: /data
+    volumes:
+      - artifacts:/data
+
+  analysis:
+    build:
+      context: .
+      dockerfile: src/VyshBuild.Analysis/Dockerfile
+    environment:
+      DataDirectory: /data
+      Services__Store: http://store:8080
+    volumes:
+      - reports:/data
+    depends_on:
+      - store
+
+  gateway:
+    build:
+      context: .
+      dockerfile: src/VyshBuild.Gateway/Dockerfile
+    environment:
+      Services__Store: http://store:8080
+      Services__Analyze: http://analysis:8080
+    depends_on:
+      - store
+      - analysis
+    ports:
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  artifacts:
+  reports:

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ВышBuild</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script defer src="/app.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="page header-content">
+            <h1>ВышBuild</h1>
+            <span>Проверка сдач по КПО</span>
+        </div>
+    </header>
+    <main class="page">
+        <section class="panel" aria-labelledby="upload-title">
+            <h2 id="upload-title">Отправить работу</h2>
+            <form id="upload-form">
+                <div class="fields">
+                    <label>Студент
+                        <input name="student" autocomplete="name" maxlength="120" placeholder="Имя и фамилия" required>
+                    </label>
+                    <label>Задание
+                        <input name="assignmentId" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,63}" value="hw-3" required>
+                    </label>
+                    <label><span>Исходники <small>ZIP или .cs, до 10 МиБ</small></span>
+                        <input type="file" name="file" accept=".zip,.cs" required>
+                    </label>
+                </div>
+                <button type="submit">Отправить на проверку</button>
+            </form>
+            <div id="upload-result" class="message" aria-live="polite"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="report-title">
+            <h2 id="report-title">Отчёты по заданию</h2>
+            <form id="reports-form" class="report-filter">
+                <label for="report-assignment">Задание</label>
+                <input id="report-assignment" name="assignmentId" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,63}" value="hw-3" required>
+                <button class="secondary" type="submit">Обновить</button>
+            </form>
+            <p id="reports-status" class="message" role="status"></p>
+            <div id="reports"></div>
+        </section>
+    </main>
+</body>
+</html>

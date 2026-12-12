@@ -1,0 +1,13 @@
+**
+!src/
+!src/VyshBuild.Contracts/
+!src/VyshBuild.Contracts/**
+!src/VyshBuild.Store/
+!src/VyshBuild.Store/**
+!src/VyshBuild.Analysis/
+!src/VyshBuild.Analysis/**
+!src/VyshBuild.Gateway/
+!src/VyshBuild.Gateway/**
+**/bin/
+**/obj/
+**/data/
