@@ -65,6 +65,8 @@ function renderSummary(summary) {
 
     const wrapper = node("div", "", "table-wrap");
     const table = node("table");
+    // Keep table semantics when narrow screens display each row as a card.
+    table.setAttribute("role", "table");
     const header = table.createTHead().insertRow();
     for (const label of ["Студент", "Файл", "Время сдачи", "Статус проверки", "Отчёт"]) {
         const cell = node("th", label);
@@ -72,9 +74,11 @@ function renderSummary(summary) {
         header.append(cell);
     }
     const rows = table.createTBody();
+    rows.setAttribute("role", "rowgroup");
     for (const result of summary.results) {
         const { submission, report, status } = result;
         const row = rows.insertRow();
+        row.setAttribute("role", "row");
         row.insertCell().textContent = submission.student;
         const artifact = node("a", submission.fileName);
         artifact.href = `/submissions/${submission.id}/artifact`;
