@@ -7,7 +7,7 @@
 Из корня репозитория запустить Docker Compose с Linux-контейнерами:
 
 ```sh
-docker compose up --build
+docker compose -f docker-compose.vyshbuild.yml up --build
 ```
 
 Форма сдачи и отчёты доступны по адресу `http://localhost:8080/`. Во внутренней сети Compose сервисы обращаются друг к другу по именам `store` и `analysis`. На хосте опубликован порт Gateway, на интерфейсе localhost. Файлы и отчёты остаются в двух отдельных томах после обычной остановки и повторного запуска.
@@ -77,7 +77,7 @@ curl.exe -F "student=Victor Selyaev" -F "assignmentId=hw-3" -F "file=@docs/vyshb
 curl.exe http://localhost:8080/assignments/hw-3/reports
 ```
 
-Для проверки восстановления остановите `analysis` командой `docker compose stop analysis`, отправьте сдачу, запустите `docker compose start analysis` и вызовите `retryUrl` из полученного ответа. В веб-интерфейсе результат виден в сводке, а под строкой «Показать проверки» раскрываются причины статуса.
+Для проверки восстановления остановите `analysis` командой `docker compose -f docker-compose.vyshbuild.yml stop analysis`, отправьте сдачу, запустите `docker compose -f docker-compose.vyshbuild.yml start analysis` и вызовите `retryUrl` из полученного ответа. В веб-интерфейсе результат виден в сводке, а под строкой «Показать проверки» раскрываются причины статуса.
 
 Сквозная проверка запускает три процесса на свободных локальных портах и проверяет загрузку, сбои и параллельный повтор. Ей нужны .NET 8 и Python 3:
 

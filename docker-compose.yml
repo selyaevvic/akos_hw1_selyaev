@@ -1,40 +1,48 @@
-name: vyshbuild
+name: vyshmarket
 
 services:
-  store:
-    build:
-      context: .
-      dockerfile: src/VyshBuild.Store/Dockerfile
-    environment:
-      DataDirectory: /data
+  nats:
+    image: nats:2.10.24-alpine
+    command: ["-js", "-sd", "/jetstream"]
     volumes:
-      - artifacts:/data
+      - messages:/jetstream
 
-  analysis:
+  payments:
     build:
       context: .
-      dockerfile: src/VyshBuild.Analysis/Dockerfile
+      dockerfile: src/VyshMarket.Payments/Dockerfile
     environment:
-      DataDirectory: /data
-      Services__Store: http://store:8080
+      NatsUrl: nats://nats:4222
     volumes:
-      - reports:/data
+      - payments:/data
     depends_on:
-      - store
+      - nats
+
+  orders:
+    build:
+      context: .
+      dockerfile: src/VyshMarket.Orders/Dockerfile
+    environment:
+      NatsUrl: nats://nats:4222
+    volumes:
+      - orders:/data
+    depends_on:
+      - nats
 
   gateway:
     build:
       context: .
-      dockerfile: src/VyshBuild.Gateway/Dockerfile
+      dockerfile: src/VyshMarket.Gateway/Dockerfile
     environment:
-      Services__Store: http://store:8080
-      Services__Analyze: http://analysis:8080
+      Services__Payments: http://payments:8080
+      Services__Orders: http://orders:8080
     depends_on:
-      - store
-      - analysis
+      - payments
+      - orders
     ports:
       - "127.0.0.1:8080:8080"
 
 volumes:
-  artifacts:
-  reports:
+  payments:
+  orders:
+  messages:

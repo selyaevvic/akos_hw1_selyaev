@@ -1,5 +1,7 @@
 **
 !src/
+!src/VyshMarket.*/
+!src/VyshMarket.*/**
 !src/VyshBuild.Contracts/
 !src/VyshBuild.Contracts/**
 !src/VyshBuild.Store/
